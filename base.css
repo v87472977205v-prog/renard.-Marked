@@ -1,0 +1,264 @@
+:root{
+  --bg0:#04100C;
+  --card:#0E1A16;
+  --line:#1E2E27;
+  --line2:#264036;
+  --mint:#48E3B2;
+  --txt:#E8F2EC;
+  --mut:#8CA79C;
+  --mut2:#6C8478;
+  --r:22px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgba(72,227,178,.16), transparent 60%),
+    radial-gradient(90% 50% at 100% 10%, rgba(28,140,120,.12), transparent 60%),
+    linear-gradient(180deg,#061410 0%, #04100C 45%, #030C09 100%);
+  background-attachment:fixed;
+  color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+code{font-size:12px;color:#9FD8C4}
+.wrap{max-width:980px;margin:0 auto;padding:0 18px 64px}
+
+/* ---------- верхняя панель ---------- */
+.top{
+  position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;gap:14px;
+  padding:14px 18px 12px;
+  background:linear-gradient(180deg, rgba(4,16,12,.96) 40%, rgba(4,16,12,.72) 100%);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(30,46,39,.7);
+}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18.5px;letter-spacing:-.35px;white-space:nowrap;color:var(--txt)}
+.brand svg{width:26px;height:26px;flex:0 0 auto}
+.brand .bdot{color:var(--mint);font-weight:800}
+.brand .wm{white-space:nowrap}
+.chip{
+  font-size:10.5px;font-weight:800;letter-spacing:.1em;
+  color:var(--mint);border:1px solid rgba(72,227,178,.35);
+  background:rgba(72,227,178,.09);
+  padding:3px 7px;border-radius:8px;
+}
+.search{flex:1;position:relative;min-width:0}
+.search input{
+  width:100%;height:44px;border-radius:16px;
+  background:rgba(255,255,255,.045);
+  border:1px solid var(--line);
+  color:var(--txt);font-size:15px;padding:0 16px 0 42px;outline:none;
+  transition:border-color .15s, background .15s;
+}
+.search input::placeholder{color:var(--mut2)}
+.search input:focus{border-color:rgba(72,227,178,.5);background:rgba(72,227,178,.06)}
+.search svg{position:absolute;left:14px;top:12px;width:18px;height:18px;opacity:.55}
+.back{display:flex;align-items:center;gap:8px;color:var(--mut);font-size:15px;font-weight:600}
+.back:active{color:var(--txt)}
+
+/* ---------- кнопки ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  height:48px;padding:0 22px;border-radius:16px;border:1px solid transparent;
+  font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;
+  transition:transform .12s, filter .12s;
+}
+.btn:active{transform:scale(.975)}
+.btn-primary{background:linear-gradient(180deg,#5BF0C0,#3ED3A6);color:#04231B;box-shadow:0 8px 24px rgba(72,227,178,.22)}
+.btn-ghost{background:rgba(255,255,255,.05);border-color:var(--line2);color:var(--txt)}
+.btn-block{width:100%}
+.btn svg{width:18px;height:18px}
+.installbig{margin:18px 0 0;height:52px;font-size:16px}
+
+/* ---------- фильтры ---------- */
+.chips{display:flex;gap:9px;overflow-x:auto;padding:20px 0 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chipbtn{
+  flex:0 0 auto;height:40px;padding:0 16px;border-radius:14px;
+  background:rgba(255,255,255,.04);border:1px solid var(--line);
+  color:var(--mut);font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;
+  transition:.15s;
+}
+.chipbtn.on{color:#CFF7E9;border-color:rgba(72,227,178,.45);background:rgba(72,227,178,.12)}
+
+/* ---------- список приложений ---------- */
+.h2{display:flex;align-items:baseline;gap:10px;font-size:17px;font-weight:800;margin:26px 0 12px;letter-spacing:-.2px}
+.h2 span{font-size:13px;font-weight:600;color:var(--mut2)}
+.list{display:flex;flex-direction:column;gap:12px}
+.card{
+  display:flex;gap:14px;align-items:center;
+  padding:14px;border-radius:var(--r);
+  background:linear-gradient(180deg, rgba(18,36,32,.72), rgba(11,23,19,.72));
+  border:1px solid var(--line);
+  transition:border-color .15s, transform .12s;
+}
+.card:active{transform:scale(.99);border-color:var(--line2)}
+.card .info{min-width:0;flex:1}
+.card h3{margin:0 0 3px;font-size:16.5px;font-weight:800;letter-spacing:-.2px}
+.card p{margin:0 0 7px;font-size:13px;color:var(--mut);line-height:1.35;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.chev{width:20px;height:20px;flex:0 0 auto;opacity:.85}
+
+/* ---------- иконки ---------- */
+.icon{
+  width:78px;height:78px;border-radius:20px;flex:0 0 auto;
+  background:#05100D;border:1px solid var(--line2);object-fit:cover;
+}
+.icon.sm{width:58px;height:58px;border-radius:16px}
+
+/* ---------- мета-строка ---------- */
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--mut2);font-size:12.5px}
+.dot{width:3px;height:3px;border-radius:50%;background:var(--mut2);display:inline-block;flex:0 0 auto}
+
+/* ---------- страница приложения ---------- */
+.apphead{display:flex;gap:16px;margin-top:18px;align-items:flex-start;margin-bottom:2px}
+.apphead h1{margin:0 0 4px;font-size:25px;letter-spacing:-.5px}
+.dev{color:var(--mint);font-size:14px;font-weight:600;margin:0 0 10px}
+.statrow{display:flex;margin:20px 0 4px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:rgba(255,255,255,.02)}
+.stat{flex:1;padding:14px 10px;text-align:center;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-size:15px;font-weight:800;margin-bottom:3px}
+.stat i{font-style:normal;font-size:11.5px;color:var(--mut2)}
+
+.shots{display:flex;gap:12px;overflow-x:auto;padding:18px 0 6px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}
+.shot{
+  flex:0 0 auto;width:236px;border-radius:20px;overflow:hidden;
+  border:1px solid var(--line);background:#04100C;scroll-snap-align:start;
+}
+.shot img{width:100%;height:auto}
+
+.sect{margin-top:26px}
+.sect h2{margin:0 0 10px;font-size:16px;font-weight:800}
+.sect p{margin:0 0 8px;color:#C6D8CF;font-size:14.5px;line-height:1.6}
+.rows{border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.row{display:flex;justify-content:space-between;gap:16px;padding:13px 16px;font-size:13.5px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row span:first-child{color:var(--mut2)}
+.row span:last-child{color:var(--txt);text-align:right;font-weight:600}
+.new{margin:0;padding-left:20px}
+.new li{color:#C6D8CF;font-size:14px;line-height:1.6;margin-bottom:6px}
+
+/* ---------- шторка установки ---------- */
+.sheetwrap{
+  position:fixed;inset:0;z-index:60;display:none;
+  align-items:flex-end;justify-content:center;
+  background:rgba(2,8,6,.7);backdrop-filter:blur(3px);
+}
+.sheetwrap.on{display:flex}
+.sheet{
+  width:100%;max-width:520px;
+  background:linear-gradient(180deg,#0D1B17,#081310);
+  border:1px solid var(--line2);border-bottom:0;
+  border-radius:26px 26px 0 0;
+  padding:20px 22px calc(22px + env(safe-area-inset-bottom));
+  animation:up .22s ease-out;
+}
+@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+.sheet h3{margin:0 0 6px;font-size:18px}
+.sheet .mut{color:var(--mut);font-size:13.5px;line-height:1.5;margin:0 0 14px}
+.steps{counter-reset:s;margin:0 0 16px;padding:0;list-style:none}
+.steps li{
+  counter-increment:s;position:relative;padding-left:38px;
+  font-size:14px;line-height:1.5;color:#C6D8CF;margin-bottom:12px;
+}
+.steps li:before{
+  content:counter(s);position:absolute;left:0;top:-2px;
+  width:26px;height:26px;border-radius:50%;
+  background:rgba(72,227,178,.12);border:1px solid rgba(72,227,178,.4);
+  color:var(--mint);font-size:12.5px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* ---------- прочее ---------- */
+.foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut2);font-size:12px;line-height:1.7}
+.empty{color:var(--mut2);font-size:14px;padding:30px 0;text-align:center}
+
+@media(min-width:760px){
+  .list{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .shot{width:280px}
+}
+
+
+/* ---------- полноэкранное предложение установить витрину ---------- */
+.splash{
+  position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .3s ease;
+  overflow:hidden;
+}
+.splash.on{opacity:1;pointer-events:auto}
+.splash-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(120% 65% at 50% -8%, rgba(72,227,178,.30), transparent 62%),
+    radial-gradient(85% 60% at 88% 104%, rgba(28,140,120,.24), transparent 62%),
+    radial-gradient(70% 50% at 6% 90%, rgba(20,110,95,.18), transparent 65%),
+    linear-gradient(180deg,#07160F 0%, #04100C 55%, #030B08 100%);
+}
+.splash-bg:after{
+  content:"";position:absolute;inset:0;opacity:.55;
+  background-image:
+    radial-gradient(1.4px 1.4px at 12% 18%, #fff, transparent 100%),
+    radial-gradient(1.2px 1.2px at 78% 12%, #fff, transparent 100%),
+    radial-gradient(1.6px 1.6px at 64% 74%, #fff, transparent 100%),
+    radial-gradient(1.1px 1.1px at 22% 62%, #fff, transparent 100%),
+    radial-gradient(1.3px 1.3px at 88% 48%, #fff, transparent 100%),
+    radial-gradient(1.1px 1.1px at 40% 88%, #fff, transparent 100%),
+    radial-gradient(1.5px 1.5px at 8% 42%, #fff, transparent 100%),
+    radial-gradient(1.2px 1.2px at 54% 28%, #fff, transparent 100%),
+    radial-gradient(1.1px 1.1px at 94% 82%, #fff, transparent 100%),
+    radial-gradient(1.3px 1.3px at 32% 8%, #fff, transparent 100%);
+}
+.splash-fox{
+  position:absolute;top:-26%;left:50%;transform:translateX(-50%);
+  width:min(118vw,700px);opacity:.10;filter:blur(1.5px);pointer-events:none;
+}
+.splash-fox svg{width:100%;height:auto;display:block}
+.splash-in{
+  position:relative;width:100%;max-width:460px;padding:0 26px;text-align:center;
+  animation:rise .42s cubic-bezier(.2,.8,.2,1);
+}
+@keyframes rise{from{transform:translateY(18px);opacity:0}to{transform:none;opacity:1}}
+.splash-logo{width:86px;height:86px;margin:0 auto 18px;filter:drop-shadow(0 10px 30px rgba(72,227,178,.28))}
+.splash-logo svg{width:100%;height:100%;display:block}
+.splash-in h1{
+  margin:0 0 10px;font-size:30px;letter-spacing:-.8px;font-weight:800;color:#F2F8F5;
+}
+.splash-in h1 span{color:var(--mint)}
+.splash-sub{margin:0 auto 18px;max-width:360px;color:#A9BDB4;font-size:14px;line-height:1.55}
+.splash-feats{
+  list-style:none;margin:0 auto 24px;padding:0;max-width:340px;text-align:left;
+}
+.splash-feats li{
+  position:relative;padding-left:26px;color:#CBDAD3;font-size:13.5px;line-height:1.5;margin-bottom:9px;
+}
+.splash-feats li:before{
+  content:"";position:absolute;left:6px;top:7px;width:9px;height:9px;border-radius:50%;
+  background:rgba(72,227,178,.18);border:1px solid rgba(72,227,178,.65);
+}
+.splash .btn-block{margin-top:10px}
+.splash .btn-ghost{background:rgba(255,255,255,.04)}
+.splash-hint{
+  display:block;margin-top:14px;font-size:11.5px;line-height:1.5;color:#6C8478;
+  max-height:0;overflow:hidden;transition:max-height .25s ease;
+}
+.splash-hint.show{max-height:80px}
+
+/* ---------- просмотр скриншота на весь экран ---------- */
+.lightbox{
+  position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;
+  background:rgba(2,7,5,.94);backdrop-filter:blur(6px);
+}
+.lightbox.on{display:flex}
+.lightbox img{max-width:100%;max-height:100%;object-fit:contain;border-radius:12px}
+.lightbox .lbclose{
+  position:absolute;top:calc(12px + env(safe-area-inset-top));right:14px;
+  width:38px;height:38px;border-radius:50%;border:1px solid var(--line2);
+  background:rgba(255,255,255,.06);color:#E8F2EC;font-size:18px;line-height:1;
+  font-family:inherit;cursor:pointer;
+}
+.shot{cursor:zoom-in}

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>renard. Market</title>
+<meta name="theme-color" content="#04100C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Витрина">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%2304100C'/%3E%3Cpath d='M50 84 C33 75 24 61 24 45 L30 24 L44 36 L50 40 L56 36 L70 24 L76 45 C76 61 67 75 50 84 Z' fill='none' stroke='%2348E3B2' stroke-width='4.5' stroke-linejoin='round'/%3E%3Ccircle cx='40' cy='52' r='3.2' fill='%236CF6C8'/%3E%3Ccircle cx='60' cy='52' r='3.2' fill='%236CF6C8'/%3E%3Cpath d='M46 65 H54 L50 70 Z' fill='%236CF6C8'/%3E%3C/svg%3E">
+<style>/*__CSS__*/</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="back" href="index.html">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M15 5l-7 7 7 7" stroke="#8CA79C" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Каталог
+  </a>
+  <a class="brand" href="index.html"><svg viewBox="0 0 100 100" fill="none"><path d="M50 84 C33 75 24 61 24 45 L30 24 L44 36 L50 40 L56 36 L70 24 L76 45 C76 61 67 75 50 84 Z" fill="rgba(72,227,178,.08)" stroke="#48E3B2" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="40" cy="52" r="2.6" fill="#6CF6C8"/><circle cx="60" cy="52" r="2.6" fill="#6CF6C8"/><path d="M46.4 64.5 H53.6 L50 69.5 Z" fill="#6CF6C8"/></svg><span class="wm">renard<span class="bdot">.</span> Market</span></a>
+</header>
+
+<div class="wrap" id="main"></div>
+
+<div class="sheetwrap" id="sheetwrap">
+  <div class="sheet">
+    <h3 id="shTitle">Установка</h3>
+    <p class="mut" id="shSub"></p>
+    <ol class="steps" id="shSteps"></ol>
+    <button class="btn btn-primary btn-block" id="shOk">Понятно</button>
+    <a class="btn btn-ghost btn-block" id="shAgain" style="margin-top:10px" href="#">Скачать ещё раз</a>
+  </div>
+</div>
+
+<div class="lightbox" id="lb"><button class="lbclose" id="lbc">×</button><img id="lbimg" alt=""></div>
+
+<script>const APPS = /*__APPS__*/;</script>
+<script>
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+var id = new URLSearchParams(location.search).get("id");
+var app = APPS.find(function(x){return x.id===id;}) || null;
+
+function install(){
+  if(!app) return;
+  var link = document.createElement("a");
+  link.href = app.apk;
+  link.download = app.apkFile || "";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  showSheet();
+}
+
+function showSheet(){
+  var android = /Android/i.test(navigator.userAgent);
+  document.getElementById("shTitle").textContent = "Установка «" + app.name + "»";
+  document.getElementById("shSub").textContent = android
+    ? app.size + " · версия " + app.version + " · скачивание уже началось"
+    : "Файл скачивается. Установить APK можно только на Android — открой витрину с телефона.";
+  var steps = android ? [
+    "Файл " + (app.apkFile||"APK") + " уже скачивается. Нажми на уведомление о загрузке — откроется установщик.",
+    "Если спросит разрешение — «Настройки» → «Разрешить установку из этого источника» → «Установить»."
+  ] : [
+    "Открой витрину на телефоне в Chrome.",
+    "Нажми «Установить» — APK скачается в «Загрузки».",
+    "Открой файл и разреши установку из этого источника."
+  ];
+  document.getElementById("shSteps").innerHTML = steps.map(function(s){return "<li>"+s+"</li>";}).join("");
+  document.getElementById("sheetwrap").classList.add("on");
+}
+document.getElementById("lb").onclick = function(){this.classList.remove("on");};
+document.getElementById("lbc").onclick = function(){document.getElementById("lb").classList.remove("on");};
+
+document.getElementById("shOk").onclick = function(){document.getElementById("sheetwrap").classList.remove("on");};
+document.getElementById("shAgain").onclick = function(e){
+  e.preventDefault();
+  if(!app) return;
+  var a = document.createElement("a");
+  a.href = app.apk; a.download = app.apkFile || "";
+  document.body.appendChild(a); a.click(); a.remove();
+};
+document.getElementById("sheetwrap").onclick = function(e){if(e.target===this) this.classList.remove("on");};
+
+function render(){
+  if(!app){
+    document.getElementById("main").innerHTML = '<div class="empty">Приложение не найдено.<br><br><a class="btn btn-ghost" href="index.html">Вернуться в каталог</a></div>';
+    return;
+  }
+  document.title = app.name + " · renard. Market";
+  var fulls = app.screenshotsFull || app.screenshots;
+  var shots = app.screenshots.map(function(s, i){
+    return '<div class="shot" data-full="'+fulls[i]+'"><img src="'+s+'" alt=""></div>';
+  }).join("");
+  var desc = app.description.map(function(p){return "<p>"+esc(p)+"</p>";}).join("");
+  var news = (app.changelog[0] && app.changelog[0].notes || []).map(function(n){return "<li>"+esc(n)+"</li>";}).join("");
+  var history = app.changelog.slice(1).map(function(c){
+    return '<div class="row"><span>'+esc(c.version)+' · '+esc(c.date)+'</span><span style="text-align:right;font-weight:500;color:#8CA79C">'+esc(c.notes[0]||"")+'</span></div>';
+  }).join("");
+
+  document.getElementById("main").innerHTML =
+    '<div class="apphead">'
+    + '<img class="icon" src="'+app.icon+'" alt="">'
+    + '<div><h1>'+esc(app.name)+'</h1><p class="dev">'+esc(app.developer)+'</p>'
+    + '<div class="meta"><span>'+esc(app.tags.join(" · "))+'</span></div></div></div>'
+
+    + '<button class="btn btn-primary btn-block installbig" id="installBtn">'
+    + '<svg viewBox="0 0 24 24" fill="none"><path d="M12 3v12M7 11l5 5 5-5M5 20h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+    + 'Установить</button>'
+
+    + '<div class="statrow">'
+    + '<div class="stat"><b>'+esc(app.version)+'</b><i>версия</i></div>'
+    + '<div class="stat"><b>'+esc(app.size)+'</b><i>размер</i></div>'
+    + '<div class="stat"><b>'+esc(app.minAndroid)+'</b><i>Android</i></div>'
+    + '</div>'
+
+    + (shots ? '<div class="shots">'+shots+'</div>' : '')
+
+    + '<div class="sect"><h2>Об этом приложении</h2>'+desc+'</div>'
+
+    + (news ? '<div class="sect"><h2>Что нового в '+esc(app.version)+'</h2><ul class="new">'+news+'</ul></div>' : '')
+
+    + '<div class="sect"><h2>Информация</h2><div class="rows">'
+    + '<div class="row"><span>Пакет</span><span>'+esc(app.package)+'</span></div>'
+    + '<div class="row"><span>Файл</span><span>'+esc(app.apkFile)+'</span></div>'
+    + '<div class="row"><span>Обновлено</span><span>'+esc(app.updated)+'</span></div>'
+    + '<div class="row"><span>Разработчик</span><span>'+esc(app.developer)+'</span></div>'
+    + '<div class="row"><span>SHA-256</span><span style="font-size:11px;word-break:break-all">'+esc(app.sha256)+'</span></div>'
+    + history + '</div></div>'
+
+    + '<div class="sect"><h2>Другие приложения</h2><div class="list">'
+    + APPS.filter(function(x){return x.id!==app.id;}).map(function(x){
+        return '<a class="card" href="app.html?id='+encodeURIComponent(x.id)+'"><img class="icon sm" src="'+x.icon+'" alt="">'
+        + '<div class="info"><h3>'+esc(x.name)+'</h3><p>'+esc(x.tagline)+'</p>'
+        + '<div class="meta"><span>'+esc(x.developer)+'</span><i class="dot"></i><span>'+esc(x.version)+'</span>'
+        + '<i class="dot"></i><span>'+esc(x.size)+'</span></div></div>'
+        + '<svg class="chev" viewBox="0 0 24 24" fill="none"><path d="M9 5l7 7-7 7" stroke="#6C8478" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>';
+      }).join("") || '<div class="empty">Пока одно приложение</div>'
+    + '</div></div>';
+
+  document.getElementById("installBtn").onclick = install;
+
+  Array.prototype.forEach.call(document.querySelectorAll(".shot"), function(el){
+    el.addEventListener("click", function(){
+      var im = document.getElementById("lbimg");
+      im.src = el.getAttribute("data-full");
+      im.onerror = function(){ im.src = el.querySelector("img").src; };
+      document.getElementById("lb").classList.add("on");
+    });
+  });
+}
+render();
+</script>
+<script>/*__PWA__*/</script>
+</body>
+</html>
