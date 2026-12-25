@@ -1,7 +1,7 @@
 /* Витрина — service worker. Нужен для установки сайта как приложения.
    Страницы отдаём «сначала сеть» (чтобы обновления приезжали сразу),
    картинки — из кэша, APK — никогда не кэшируем. */
-const CACHE = "vitrina-v1";
+const CACHE = "vitrina-v2";
 const CORE = ["./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {

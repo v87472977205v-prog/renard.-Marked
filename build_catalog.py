@@ -92,16 +92,20 @@ def load_apps():
         meta.setdefault("tagline", "")
         meta.setdefault("name", meta["id"])
 
-        # APK: имя из meta или первый *.apk с этим префиксом
+        # APK: имя из meta или первый *.apk с этим префиксом.
+        # Файла может не быть рядом (он уже лежит в репозитории) — тогда
+        # размер и SHA-256 берутся прямо из meta, карточка всё равно собирается.
         apk = meta.get("apk")
         if not apk:
             found = sorted(glob.glob(os.path.join(ROOT, meta["id"] + "*.apk")))
             if not found:
                 found = sorted(glob.glob(os.path.join(ROOT, "*.apk")))
-            if not found:
+            if not found and not meta.get("sha256"):
                 sys.stderr.write("  ! %s: нет APK, пропускаю\n" % meta["id"])
                 continue
-            apk = os.path.basename(found[0])
+            apk = os.path.basename(found[0]) if found else ""
+        if not apk:
+            apk = "%s-%s.apk" % (meta["id"], meta.get("version", "1.0"))
         meta["apkFile"] = apk
         meta["apk"] = apk
         known_apks.add(apk)
@@ -109,8 +113,12 @@ def load_apps():
         if os.path.exists(apk_path):
             with open(apk_path, "rb") as f:
                 blob = f.read()
-            meta["size"] = meta.get("size") or human(len(blob))
+            meta["size"] = human(len(blob))
             meta["sha256"] = hashlib.sha256(blob).hexdigest()
+        else:
+            meta["size"] = meta.get("size") or "—"
+            meta["sha256"] = meta.get("sha256") or ""
+            sys.stderr.write("  · %s: APK %s нет рядом — размер и SHA-256 из meta\n" % (meta["id"], apk))
 
         icon = meta.get("icon") or (meta["id"] + "-icon.png")
         meta["icon"] = data_uri(os.path.join(ROOT, icon), width=ICON_PX) or ""

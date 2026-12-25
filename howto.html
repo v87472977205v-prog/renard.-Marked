@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Как добавить приложение в renard. Market</title>
+<style>
+  :root{
+    --bg:#000000; --bg2:#0a0a0b; --card:#0a0b0d; --line:#1a1b1e; --line2:#26282c;
+    --txt:#f4f5f7; --mut:#9ba1aa; --mut2:#6d747d; --mint:#ffffff; --mint2:#d2d7de; --soft:#eef0f3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{
+    background:radial-gradient(1200px 600px at 20% -10%, #141416 0%, var(--bg) 60%) fixed, var(--bg);
+    color:var(--txt); font:16px/1.62 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    padding:26px 16px 70px; max-width:760px; margin:0 auto;
+  }
+  h1{font-size:27px;line-height:1.25;letter-spacing:-.4px;margin-bottom:8px}
+  h1 .dot{color:var(--mint)}
+  .lead{color:var(--mut);font-size:15px;margin-bottom:26px}
+  h2{font-size:19px;margin:34px 0 12px;letter-spacing:-.2px}
+  h2 .num{
+    display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;
+    border-radius:9px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);
+    color:var(--mint);font-size:14px;font-weight:700;margin-right:9px;vertical-align:2px
+  }
+  h3{font-size:16px;margin:20px 0 8px;color:#eef1f4}
+  p{margin:10px 0;color:#cdd3da}
+  p.mut,li.mut{color:var(--mut)}
+  ul,ol{margin:10px 0 10px 22px}
+  li{margin:6px 0;color:#cdd3da}
+  code{
+    background:#0d0e10;border:1px solid var(--line);border-radius:7px;padding:1px 6px;
+    font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--soft);
+    word-break:break-word
+  }
+  pre{
+    background:#0a0b0d;border:1px solid var(--line);border-radius:16px;padding:14px 15px;
+    overflow-x:auto;margin:12px 0;font:12.5px/1.7 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    color:#e3e7ec
+  }
+  pre code{background:none;border:none;padding:0;color:inherit;font-size:inherit;white-space:pre}
+  pre .k{color:#cfd6df}
+  pre .s{color:#e6eaef}
+  pre .c{color:#5f666e}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 17px;margin:14px 0
+  }
+  .card.mint{border-color:rgba(255,255,255,.42);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.02))}
+  .card.warn{border-color:rgba(255,176,86,.42);background:rgba(255,176,86,.06)}
+  .card .t{font-weight:700;font-size:15px;margin-bottom:6px}
+  .card.mint .t{color:var(--soft)}
+  .card.warn .t{color:#ffc27a}
+  .pill{
+    display:inline-block;font-size:12.5px;font-weight:700;color:var(--mint);
+    background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.4);
+    border-radius:11px;padding:3px 9px;margin-right:6px
+  }
+  .pill.g{color:#e6eaef;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.35)}
+  table{width:100%;border-collapse:collapse;margin:12px 0;font-size:14.5px}
+  th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{color:var(--mut);font-weight:600;font-size:13px;text-transform:none}
+  td code{font-size:13px}
+  .tree{
+    background:#0a0b0d;border:1px solid var(--line);border-radius:16px;padding:14px 15px;margin:12px 0;
+    font:12.5px/1.8 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#e3e7ec;overflow-x:auto;white-space:pre
+  }
+  .tree b{color:var(--soft);font-weight:600}
+  .tree i{color:var(--mut2);font-style:normal}
+  .steps{counter-reset:s;margin:12px 0 0;list-style:none}
+  .steps li{
+    position:relative;padding-left:38px;margin:14px 0;color:#cdd3da
+  }
+  .steps li:before{
+    counter-increment:s;content:counter(s);
+    position:absolute;left:0;top:1px;width:25px;height:25px;border-radius:8px;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);color:var(--mint);
+    font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center
+  }
+  .check{list-style:none;margin-left:0}
+  .check li{padding-left:28px;position:relative}
+  .check li:before{content:"✓";position:absolute;left:2px;top:-1px;color:var(--mint);font-weight:700}
+  hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+  .foot{color:var(--mut2);font-size:13px;margin-top:36px;text-align:center}
+  a{color:var(--mint);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+</style>
+</head>
+<body>
+
+<h1>Как добавить приложение в <span class="dot">renard.</span> Market</h1>
+<p class="lead">Чтобы APK сразу попал в каталог со своей карточкой, иконкой, скриншотами и страницей «Установить». Всё делается файлами — без кода и без сервера.</p>
+
+<div class="card mint">
+  <div class="t">Коротко: два пути</div>
+  <p><span class="pill">Быстро</span>Кидаешь в репозиторий один файл <code>Имя-1.2.apk</code> — карточка появится сама: название и версия из имени файла, иконка-заглушка, без скриншотов.</p>
+  <p><span class="pill g">Как надо</span>Кладёшь APK + три вещи рядом: <code>meta.json</code>, иконку и скриншоты. Тогда у приложения своя иконка, описание, «Что нового», таблица и страница <code>app.html?id=…</code>.</p>
+</div>
+
+<h2><span class="num">1</span>Придумай имя файла APK — от него зависит всё</h2>
+<p>Формат имени: <code>айди-версия.apk</code></p>
+<ul>
+  <li><b>айди</b> — латиница в нижнем регистре, без пробелов: <code>klon</code>, <code>ulov</code>, <code>notes</code>. Это же имя пойдёт в адрес страницы: <code>app.html?id=klon</code>.</li>
+  <li><b>версия</b> — цифры и точки: <code>1.0</code>, <code>4.3</code>, <code>2.1</code>.</li>
+  <li>Между ними дефис. Расширение обязательно <code>.apk</code>, маленькими буквами.</li>
+</ul>
+<div class="tree">
+<b>klon-1.0.apk</b>  <i>✔ id «klon», версия 1.0</i>
+ulov-4.3.apk   <i>✔ правильно</i>
+Клон 1.0.apk   <i>✘ кириллица и пробел</i>
+klon(1).apk    <i>✘ скобки, нет версии</i>
+klon.apk       <i>~ версия будет «1.0»</i>
+</div>
+
+<h2><span class="num">2</span>Собери APK и подпиши его</h2>
+<p>Файл должен быть <b>подписанным</b>, иначе Android откажется его ставить. Каждое обновление подписывается <b>тем же ключом</b>, что и прошлая версия — тогда оно ставится поверх, и данные не теряются.</p>
+<div class="card">
+  <div class="t">Что важно в самом APK</div>
+  <ul>
+    <li>Внутри манифеста своё <code>package</code> (например <code>com.arena.klon</code>) — оно не меняется никогда.</li>
+    <li><code>versionCode</code> растёт на 1 с каждым выпуском, <code>versionName</code> — это то, что видно людям (<code>1.0</code>, <code>1.1</code>…).</li>
+    <li>Иконка и название приложения внутри APK должны совпадать с карточкой — иначе на телефоне будет один ярлык, а в каталоге другой.</li>
+    <li>Минимальный Android (<code>minSdk</code>) — запиши его, он идёт в таблицу карточки (Android 7.0 = minSdk 24).</li>
+  </ul>
+</div>
+<p class="mut">Сборку и подпись делаю я — от тебя нужно только название, иконка и что приложение делает. Готовый файл выглядит как <code>klon-1.0.apk</code>.</p>
+
+<h2><span class="num">3</span>Сделай карточку: файл <code>айди-meta.json</code></h2>
+<p>Имя файла — тот же айди: <code>klon-meta.json</code>. Внутри — данные для карточки и страницы. Минимальный рабочий пример:</p>
+<pre><code>{
+  <span class="k">"id"</span>: <span class="s">"klon"</span>,
+  <span class="k">"name"</span>: <span class="s">"Клон"</span>,
+  <span class="k">"developer"</span>: <span class="s">"renard"</span>,
+  <span class="k">"tagline"</span>: <span class="s">"Сохраняет APK в «Загрузки»"</span>,
+  <span class="k">"version"</span>: <span class="s">"1.0"</span>,
+  <span class="k">"versionCode"</span>: 1,
+  <span class="k">"package"</span>: <span class="s">"com.arena.klon"</span>,
+  <span class="k">"minAndroid"</span>: <span class="s">"7.0"</span>,
+  <span class="k">"updated"</span>: <span class="s">"2026-12-25"</span>,
+  <span class="k">"apk"</span>: <span class="s">"klon-1.0.apk"</span>,
+  <span class="k">"icon"</span>: <span class="s">"klon-icon.png"</span>,
+  <span class="k">"tags"</span>: [<span class="s">"Файлы"</span>],
+  <span class="k">"screenshots"</span>: [<span class="s">"klon-1.png"</span>, <span class="s">"klon-2.png"</span>],
+  <span class="k">"description"</span>: [
+    <span class="s">"Что это и зачем."</span>,
+    <span class="s">"Как пользоваться."</span>
+  ],
+  <span class="k">"changelog"</span>: [
+    {
+      <span class="k">"version"</span>: <span class="s">"1.0"</span>,
+      <span class="k">"date"</span>: <span class="s">"2026-12-25"</span>,
+      <span class="k">"notes"</span>: [<span class="s">"Первый выпуск"</span>]
+    }
+  ]
+}
+</code></pre>
+
+<h3>Что означает каждое поле</h3>
+<table>
+  <tr><th>Поле</th><th>Зачем</th></tr>
+  <tr><td><code>id</code></td><td>Тот же, что в имени APK. Должен совпадать с началом имени APK, иначе в поле <code>apk</code> придётся прописывать путь вручную.</td></tr>
+  <tr><td><code>name</code></td><td>Название в каталоге и на странице. Обычное русское слово, без «АПК» и версий.</td></tr>
+  <tr><td><code>developer</code></td><td>Автор — <code>renard</code>.</td></tr>
+  <tr><td><code>tagline</code></td><td>Одна строка под названием в каталоге. Самое важное, иначе человек не поймёт, зачем ставить.</td></tr>
+  <tr><td><code>version</code></td><td>Версия для людей: <code>1.0</code>.</td></tr>
+  <tr><td><code>versionCode</code></td><td>Целое число, растёт с каждым выпуском: 1, 2, 3…</td></tr>
+  <tr><td><code>package</code></td><td>Имя пакета из манифеста APK.</td></tr>
+  <tr><td><code>minAndroid</code></td><td>Минимальный Android текстом: <code>7.0</code>.</td></tr>
+  <tr><td><code>updated</code></td><td>Дата выпуска в виде <code>ГГГГ-ММ-ДД</code>.</td></tr>
+  <tr><td><code>apk</code></td><td>Имя файла APK в репозитории, ровно как лежит: <code>klon-1.0.apk</code>.</td></tr>
+  <tr><td><code>icon</code></td><td>Имя файла иконки: <code>klon-icon.png</code>.</td></tr>
+  <tr><td><code>tags</code></td><td>Один-два коротких ярлыка: <code>["Файлы"]</code>, <code>["Видео"]</code>.</td></tr>
+  <tr><td><code>screenshots</code></td><td>Список файлов скриншотов по порядку. Можно 1–6 штук.</td></tr>
+  <tr><td><code>description</code></td><td>Абзацы описания — каждый элемент массива это отдельный абзац.</td></tr>
+  <tr><td><code>changelog</code></td><td>История версий: <code>version</code>, <code>date</code>, <code>notes</code> (список строк). Первый блок — самый свежий, он попадает в «Что нового».</td></tr>
+</table>
+<p class="mut">Копировать заготовку не обязательно руками: в репозитории лежит <code>meta-example.json</code> — открой, замени значения, сохрани под нужным именем.</p>
+
+<h2><span class="num">4</span>Иконка и скриншоты</h2>
+<h3>Иконка</h3>
+<ul>
+  <li>Имя: <code>айди-icon.png</code> → <code>klon-icon.png</code>.</li>
+  <li>Размер 192×192 или 512×512 PNG. Квадрат, без прозрачных полей по краям.</li>
+  <li>Та же картинка, что внутри APK, — чтобы ярлык на телефоне совпадал с каталогом.</li>
+</ul>
+<h3>Скриншоты</h3>
+<ul>
+  <li>Имена: <code>айди-1.png</code>, <code>айди-2.png</code>, <code>айди-3.png</code> — по порядку.</li>
+  <li>Вертикальные, примерно 900×1500 или 1080×1920. Одинакового размера — тогда в карточке они не «прыгают».</li>
+  <li>PNG (или JPG с именем <code>.png</code> — тоже работает).</li>
+  <li>Первый скриншот — главный экран приложения: он показывается в карточке первым.</li>
+  <li>На странице скриншот можно открыть на весь экран тапом — так что мелкий текст не страшен.</li>
+</ul>
+
+<h2><span class="num">5</span>Загрузи файлы в репозиторий</h2>
+<p>Репозиторий: <code>renard.-Marked</code> на GitHub Pages. Все файлы — <b>в корень, без папок</b>: телефонный выбор файлов не открывает архивы с папками.</p>
+<div class="tree">
+<i>корень репозитория — всё плоско, без папок</i>
+
+  <b>index.html</b>       <i>каталог</i>
+  <b>app.html</b>         <i>страницы приложений</i>
+  base.css pwa.js sw.js
+  manifest.webmanifest logo.svg
+
+  <b>klon-1.0.apk</b>     <i>← APK</i>
+  <b>klon-meta.json</b>   <i>← карточка</i>
+  <b>klon-icon.png</b>    <i>← иконка</i>
+  <b>klon-1.png</b>       <i>← скриншоты</i>
+  <b>klon-2.png</b>
+  <b>klon-3.png</b>
+
+  ulov-4.3.apk  ulov-meta.json  ulov-icon.png
+  ulov-1.png … ulov-4.png
+  build_catalog.py  meta-example.json
+  app-icon.png  README.md  UPDATE.md  howto.html
+</div>
+<ol class="steps">
+  <li>Открой репозиторий в браузере телефона → «Add file» → «Upload files».</li>
+  <li>Выбери APK, <code>meta.json</code>, иконку и скриншоты (можно все сразу).</li>
+  <li>Нажми «Commit changes».</li>
+  <li>Дождись, пока сборка отработает (вкладка «Actions», зелёная галочка) — она сама пересоберёт <code>index.html</code> и <code>app.html</code> и закоммитит их.</li>
+  <li>Открой сайт и обнови страницу: приложение уже в каталоге, у него своя карточка.</li>
+</ol>
+<div class="card">
+  <div class="t">Если автосборка не отработала</div>
+  <p>Загрузи вместе со всем остальным уже готовые <code>index.html</code> и <code>app.html</code> — я их пересобираю локально командой <code>python3 build_catalog.py</code>. Тогда сайт обновится сразу, без Actions.</p>
+</div>
+
+<h2><span class="num">6</span>Обновление существующего приложения</h2>
+<ol class="steps">
+  <li>Собери новую версию, назови новый файл: <code>klon-1.1.apk</code>.</li>
+  <li>В <code>klon-meta.json</code> поменяй <code>version</code> на <code>1.1</code>, <code>versionCode</code> на 2, <code>apk</code> на <code>klon-1.1.apk</code>, <code>updated</code> на сегодняшнюю дату.</li>
+  <li>Допиши в <code>changelog</code> <b>сверху</b> новый блок: версия, дата, что изменилось.</li>
+  <li>Загрузи новый APK и обновлённый <code>meta.json</code>. Старый APK можно оставить (люди со старых ссылок) или удалить.</li>
+</ol>
+<p>Люди скачивают новую версию поверх старой — данные сохраняются, потому что подпись та же.</p>
+
+<h2><span class="num">7</span>Проверь перед загрузкой</h2>
+<ul class="check">
+  <li>Имя APK: <code>айди-версия.apk</code>, только латиница, дефис, точки.</li>
+  <li><code>id</code> в meta совпадает с началом имени APK.</li>
+  <li><code>apk</code> в meta — точное имя файла, включая версию.</li>
+  <li><code>version</code> в meta = <code>versionName</code> внутри APK, <code>versionCode</code> больше прошлого.</li>
+  <li>Иконка — 192 или 512 px, квадрат, называется <code>айди-icon.png</code>.</li>
+  <li>Скриншоты — <code>айди-1.png</code> и дальше, одинакового размера.</li>
+  <li>В <code>tagline</code> понятно, что делает приложение.</li>
+  <li>В <code>changelog</code> свежий блок сверху.</li>
+  <li>Файлы лежат в корне репозитория, папок нет.</li>
+  <li>После загрузки сайт открывается, «Установить» скачивает APK.</li>
+</ul>
+
+<h2><span class="num">8</span>Частые ошибки</h2>
+<div class="card warn">
+  <div class="t">Из-за чего карточка не появляется</div>
+  <ul>
+    <li><b>Файлы в подпапке.</b> Каталог видит только корень. Папка «klon/…» — файлы не найдены.</li>
+    <li><b>meta.json назван неправильно.</b> Нужно ровно <code>айди-meta.json</code>, иначе карточка будет автоматической (без иконки и описания).</li>
+    <li><b>Кириллица или пробел в имени файла.</b> Ссылка ломается. Только латиница.</li>
+    <li><b>APK не подписан</b> — Android пишет «Приложение не установлено».</li>
+    <li><b>Другой ключ подписи.</b> Новая версия не встанет поверх старой — придётся удалять приложение.</li>
+    <li><b>Забыл пересобрать страницы.</b> APK загружен, но <code>index.html</code> старый — приложения в каталоге нет. Жми «Actions» или загрузи готовые <code>index.html</code> и <code>app.html</code>.</li>
+  </ul>
+</div>
+
+<hr>
+<div class="card mint">
+  <div class="t">Самое короткое, что нужно от тебя</div>
+  <p>Название приложения, имя файла в формате <code>айди-версия.apk</code>, иконка и пара слов, что оно делает. Остальное — карточку, скриншоты, страницу, сборку — собираю я и отдаю готовый архив для загрузки.</p>
+</div>
+
+<p class="foot">renard. Market · документация по добавлению приложений</p>
+</body>
+</html>
