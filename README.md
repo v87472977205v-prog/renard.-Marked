@@ -18,6 +18,10 @@ icon-192.png icon-512.png icon-maskable-512.png   ← иконки витрин�
 ulov-meta.json          ← карточка приложения «Улов»
 ulov-4.3.apk            ← сам APK
 ulov-icon.png           ← иконка приложения
+klon-meta.json          ← карточка приложения «Клон»
+klon-1.0.apk            ← файл «Клона»
+klon-icon.png           ← иконка «Клона»
+klon-1..3.png           ← скриншоты «Клона»
 ulov-1.png … ulov-4.png ← скриншоты
 meta-example.json       ← шаблон карточки для следующего приложения
 app-icon.png            ← иконка-заглушка для APK без своей картинки
