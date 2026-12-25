@@ -1,0 +1,45 @@
+# Автосборка каталога renard. Market.
+# Куда положить: в репозитории создай файл .github/workflows/build.yml и вставь это содержимое.
+# Что делает: при каждом коммите (например, когда залил новый APK) пересобирает
+# index.html и app.html и коммитит их обратно. Руками ничего запускать не нужно.
+
+name: build market
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - index.html
+      - app.html
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pillow (сжатие скриншотов)
+        run: pip install --quiet Pillow
+
+      - name: Сборка каталога
+        run: python3 build_catalog.py
+
+      - name: Коммит результата
+        run: |
+          git config user.name "renard market bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add index.html app.html
+          if git diff --staged --quiet; then
+            echo "Каталог без изменений"
+          else
+            git commit -m "каталог: пересобрано автоматически"
+            git push
+          fi
